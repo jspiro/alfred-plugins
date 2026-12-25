@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>net.lostinrecursion.dotfiles-search</string>
+	<key>category</key>
+	<string>Tools</string>
+	<key>connections</key>
+	<dict>
+		<key>399DBF77-426F-4CF9-93CA-B2BD86B8981C</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>3526CF66-6420-4FFD-ACCB-B5EF24FF6097</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>Jono Spiro</string>
+	<key>description</key>
+	<string>Search dot-prefixed files and folders in the home directory, which Spotlight does not index</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Dotfiles Search</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>{var:keyword}</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<false/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>2</integer>
+				<key>runningsubtext</key>
+				<string>Searching…</string>
+				<key>script</key>
+				<string></string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string>search.sh</string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>Hidden files and folders in ~</string>
+				<key>title</key>
+				<string>Search dotfiles</string>
+				<key>type</key>
+				<integer>8</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>399DBF77-426F-4CF9-93CA-B2BD86B8981C</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>openwith</key>
+				<string></string>
+				<key>sourcefile</key>
+				<string></string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.openfile</string>
+			<key>uid</key>
+			<string>3526CF66-6420-4FFD-ACCB-B5EF24FF6097</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>## Usage
+
+Spotlight does not index dot-prefixed folders, so Alfred's file search cannot find anything in `~/.config`, `~/.ssh` and the like. This workflow searches them directly.
+
+Type `dot` followed by one or more words. Every word must appear somewhere in the path (case-insensitive); the shortest paths come first, up to 40 results.
+
+* &lt;kbd&gt;↩&lt;/kbd&gt; Open the file or folder.
+* Alfred's file actions work on the results.
+
+It covers the dot-prefixed entries at the top of your home folder and everything inside them.
+
+## Requirements
+
+`fd` and `jq`: `brew install fd jq`
+
+## Configuration
+
+Change the keyword and the list of skipped names in the workflow's configuration.</string>
+	<key>uidata</key>
+	<dict>
+		<key>3526CF66-6420-4FFD-ACCB-B5EF24FF6097</key>
+		<dict>
+			<key>xpos</key>
+			<integer>300</integer>
+			<key>ypos</key>
+			<integer>60</integer>
+		</dict>
+		<key>399DBF77-426F-4CF9-93CA-B2BD86B8981C</key>
+		<dict>
+			<key>xpos</key>
+			<integer>60</integer>
+			<key>ypos</key>
+			<integer>60</integer>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>dot</string>
+				<key>placeholder</key>
+				<string>dot</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Keyword that starts a dotfiles search.</string>
+			<key>label</key>
+			<string>Keyword</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>keyword</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>.git
+node_modules
+.Trash
+.cache
+.npm
+.rustup
+.cargo/registry
+.ollama/models
+.DS_Store</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+				<key>verticalsize</key>
+				<integer>6</integer>
+			</dict>
+			<key>description</key>
+			<string>File or folder names (or globs such as .cargo/registry) to skip, one per line.</string>
+			<key>label</key>
+			<string>Skip</string>
+			<key>type</key>
+			<string>textarea</string>
+			<key>variable</key>
+			<string>excludes</string>
+		</dict>
+	</array>
+	<key>variablesdontexport</key>
+	<array/>
+	<key>version</key>
+	<string>1.0</string>
+	<key>webaddress</key>
+	<string>https://github.com/jspiro/alfred-plugins</string>
+</dict>
+</plist>
