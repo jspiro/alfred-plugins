@@ -21,11 +21,37 @@
 				<false/>
 			</dict>
 		</array>
+		<key>4B647ABD-3C88-4556-AD96-F4DA13658072</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>3526CF66-6420-4FFD-ACCB-B5EF24FF6097</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>C1F8A3EB-B3E2-401D-9F8F-2DE9EE6846ED</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>3526CF66-6420-4FFD-ACCB-B5EF24FF6097</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
 	</dict>
 	<key>createdby</key>
 	<string>Jono Spiro</string>
 	<key>description</key>
-	<string>Search dot-prefixed files and folders in the home directory, which Spotlight does not index</string>
+	<string>Search dotfiles and ~/Library, which Spotlight leaves out of file search</string>
 	<key>disabled</key>
 	<false/>
 	<key>name</key>
@@ -98,26 +124,121 @@
 			<key>version</key>
 			<integer>3</integer>
 		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>{var:lib_keyword}</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<false/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>2</integer>
+				<key>runningsubtext</key>
+				<string>Searching…</string>
+				<key>script</key>
+				<string></string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string>library.sh</string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>Top levels of ~/Library</string>
+				<key>title</key>
+				<string>Search ~/Library</string>
+				<key>type</key>
+				<integer>8</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>C1F8A3EB-B3E2-401D-9F8F-2DE9EE6846ED</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>{var:liball_keyword}</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<false/>
+				<key>queuedelaymode</key>
+				<integer>1</integer>
+				<key>queuemode</key>
+				<integer>2</integer>
+				<key>runningsubtext</key>
+				<string>Searching…</string>
+				<key>script</key>
+				<string></string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string>library-all.sh</string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>Every file in ~/Library; takes several seconds</string>
+				<key>title</key>
+				<string>Search all of ~/Library</string>
+				<key>type</key>
+				<integer>8</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>4B647ABD-3C88-4556-AD96-F4DA13658072</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
 	</array>
 	<key>readme</key>
 	<string>## Usage
 
-Spotlight does not index dot-prefixed folders, so Alfred's file search cannot find anything in `~/.config`, `~/.ssh` and the like. This workflow searches them directly.
+Search dot-prefixed files and folders in your home folder, which Spotlight does not index, via the `dot` keyword. Every word typed must appear somewhere in the path.
 
-Type `dot` followed by one or more words. Every word must appear somewhere in the path (case-insensitive); the shortest paths come first, up to 40 results.
+![Searching dotfiles](images/about/keyword.png)
 
 * &lt;kbd&gt;↩&lt;/kbd&gt; Open the file or folder.
-* Alfred's file actions work on the results.
 
-It covers the dot-prefixed entries at the top of your home folder and everything inside them.
+Search the top levels of `~/Library` via the `lib` keyword. Search every file in `~/Library` via the `liball` keyword, which takes several seconds.
 
-## Requirements
-
-`fd` and `jq`: `brew install fd jq`
-
-## Configuration
-
-Change the keyword and the list of skipped names in the workflow's configuration.</string>
+Results are sorted by shortest path and limited to 40. Names to skip and the depth of the `lib` search are set in the Workflow’s Configuration.</string>
 	<key>uidata</key>
 	<dict>
 		<key>3526CF66-6420-4FFD-ACCB-B5EF24FF6097</key>
@@ -133,6 +254,20 @@ Change the keyword and the list of skipped names in the workflow's configuration
 			<integer>60</integer>
 			<key>ypos</key>
 			<integer>60</integer>
+		</dict>
+		<key>4B647ABD-3C88-4556-AD96-F4DA13658072</key>
+		<dict>
+			<key>xpos</key>
+			<integer>60</integer>
+			<key>ypos</key>
+			<integer>320</integer>
+		</dict>
+		<key>C1F8A3EB-B3E2-401D-9F8F-2DE9EE6846ED</key>
+		<dict>
+			<key>xpos</key>
+			<integer>60</integer>
+			<key>ypos</key>
+			<integer>190</integer>
 		</dict>
 	</dict>
 	<key>userconfigurationconfig</key>
@@ -157,6 +292,69 @@ Change the keyword and the list of skipped names in the workflow's configuration
 			<string>textfield</string>
 			<key>variable</key>
 			<string>keyword</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>lib</string>
+				<key>placeholder</key>
+				<string>lib</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Keyword that searches the top levels of ~/Library.</string>
+			<key>label</key>
+			<string>Library Keyword</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>lib_keyword</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>liball</string>
+				<key>placeholder</key>
+				<string>liball</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Keyword that searches every file in ~/Library. Slower.</string>
+			<key>label</key>
+			<string>Full Library Keyword</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>liball_keyword</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>5</string>
+				<key>placeholder</key>
+				<string>5</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>How many folder levels below ~/Library the Library Keyword searches. Higher is slower.</string>
+			<key>label</key>
+			<string>Library Depth</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>library_depth</string>
 		</dict>
 		<dict>
 			<key>config</key>
