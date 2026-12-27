@@ -4,4 +4,4 @@ Alfred workflows I've written. Each folder holds one workflow: its source files 
 
 | Workflow | What it does |
 |---|---|
-| [Dotfiles Search](dotfiles-search/) | Searches dotfiles and `~/Library`, which Spotlight leaves out of file search |
+| [Unindexed](unindexed/) | Searches the files Spotlight leaves out, including dotfiles and `~/Library` |

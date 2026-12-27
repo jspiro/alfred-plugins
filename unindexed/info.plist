@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>net.lostinrecursion.unindexed</string>
+	<key>category</key>
+	<string>Tools</string>
+	<key>connections</key>
+	<dict>
+		<key>161B1DA5-28E9-41A4-A1A6-7AD78D30E89B</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>3526CF66-6420-4FFD-ACCB-B5EF24FF6097</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>399DBF77-426F-4CF9-93CA-B2BD86B8981C</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>3526CF66-6420-4FFD-ACCB-B5EF24FF6097</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>9EA02417-174A-4773-AF59-AFF874EBC2EE</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>161B1DA5-28E9-41A4-A1A6-7AD78D30E89B</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>AC2C2456-1A67-4DC3-9083-1EE39538D2BC</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>161B1DA5-28E9-41A4-A1A6-7AD78D30E89B</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>C1F8A3EB-B3E2-401D-9F8F-2DE9EE6846ED</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>3526CF66-6420-4FFD-ACCB-B5EF24FF6097</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>E0604B2A-6E84-4B47-8B81-98518C625BE4</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>98E47A72-8F73-4EFC-AEA2-EDBBD141F871</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>E92CABF9-BD93-4800-949E-9E4087846E7D</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>161B1DA5-28E9-41A4-A1A6-7AD78D30E89B</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>FEDA7101-A4A9-44C4-B5CB-2C474335F9C2</string>
+				<key>modifiers</key>
+				<integer>1048576</integer>
+				<key>modifiersubtext</key>
+				<string>Search files only.</string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>AC2C2456-1A67-4DC3-9083-1EE39538D2BC</string>
+				<key>modifiers</key>
+				<integer>524288</integer>
+				<key>modifiersubtext</key>
+				<string>Search folders only.</string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>FEDA7101-A4A9-44C4-B5CB-2C474335F9C2</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>161B1DA5-28E9-41A4-A1A6-7AD78D30E89B</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>Jono Spiro</string>
+	<key>description</key>
+	<string>Search the files Spotlight leaves out, including dotfiles and ~/Library</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Unindexed</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>{var:dot_keyword}</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<false/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>2</integer>
+				<key>runningsubtext</key>
+				<string>Searching…</string>
+				<key>script</key>
+				<string></string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string>dotfiles.sh</string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>Searches dotfiles in your home folder. Add "-d" for folders or "-f" for files.</string>
+				<key>title</key>
+				<string>Search dotfiles</string>
+				<key>type</key>
+				<integer>8</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>399DBF77-426F-4CF9-93CA-B2BD86B8981C</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>openwith</key>
+				<string></string>
+				<key>sourcefile</key>
+				<string></string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.openfile</string>
+			<key>uid</key>
+			<string>3526CF66-6420-4FFD-ACCB-B5EF24FF6097</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>{var:lib_keyword}</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<false/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>2</integer>
+				<key>runningsubtext</key>
+				<string>Searching…</string>
+				<key>script</key>
+				<string></string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string>library.sh</string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>Searches ~/Library. Add "-d" for folders or "-f" for files.</string>
+				<key>title</key>
+				<string>Search ~/Library</string>
+				<key>type</key>
+				<integer>8</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>C1F8A3EB-B3E2-401D-9F8F-2DE9EE6846ED</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>{var:everywhere_keyword}</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<false/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>2</integer>
+				<key>runningsubtext</key>
+				<string>Searching…</string>
+				<key>script</key>
+				<string></string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string>everywhere.sh</string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>Searches home, apps and other non-system folders. Add "-d" for folders or "-f" for files.</string>
+				<key>title</key>
+				<string>Search everywhere</string>
+				<key>type</key>
+				<integer>8</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>161B1DA5-28E9-41A4-A1A6-7AD78D30E89B</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>2</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>{var:everywhere_keyword}-refresh</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<false/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>2</integer>
+				<key>runningsubtext</key>
+				<string>Starting the rebuild…</string>
+				<key>script</key>
+				<string></string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string>refresh.sh</string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>Walks the configured folders and shows progress. Press ↩ when it finishes to search.</string>
+				<key>title</key>
+				<string>Rebuild the file list now</string>
+				<key>type</key>
+				<integer>8</integer>
+				<key>withspace</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>9EA02417-174A-4773-AF59-AFF874EBC2EE</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argumenttype</key>
+				<integer>2</integer>
+				<key>keyword</key>
+				<string>{var:everywhere_keyword}-list</string>
+				<key>subtext</key>
+				<string>Shows the saved file list in Finder.</string>
+				<key>text</key>
+				<string>Reveal the file list</string>
+				<key>withspace</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.keyword</string>
+			<key>uid</key>
+			<string>E0604B2A-6E84-4B47-8B81-98518C625BE4</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>script</key>
+				<string></string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string>reveal.sh</string>
+				<key>type</key>
+				<integer>8</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>98E47A72-8F73-4EFC-AEA2-EDBBD141F871</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>subtext</key>
+				<string>Searches home, apps and other non-system folders, including files Spotlight leaves out.</string>
+				<key>text</key>
+				<string>Search everywhere with Unindexed</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.fallback</string>
+			<key>uid</key>
+			<string>E92CABF9-BD93-4800-949E-9E4087846E7D</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argument</key>
+				<string>{query} -f</string>
+				<key>passthroughargument</key>
+				<false/>
+				<key>variables</key>
+				<dict/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.utility.argument</string>
+			<key>uid</key>
+			<string>FEDA7101-A4A9-44C4-B5CB-2C474335F9C2</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argument</key>
+				<string>{query} -d</string>
+				<key>passthroughargument</key>
+				<false/>
+				<key>variables</key>
+				<dict/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.utility.argument</string>
+			<key>uid</key>
+			<string>AC2C2456-1A67-4DC3-9083-1EE39538D2BC</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>Spotlight leaves many files out of search: dot-prefixed folders such as `~/.config` and `~/.ssh`, most of `~/Library`, and Homebrew's folders. Alfred's file search relies on Spotlight, so it cannot find them either. Unindexed searches them by path.
+
+It is most useful as a Fallback Search. When Alfred finds nothing for what you typed, press &lt;kbd&gt;↩&lt;/kbd&gt; and the same words are searched across every file. Once the file list has been built, this is as fast as a normal search, so you rarely notice the fallback is in use. You only need to rebuild the list by hand when a file you expect is missing.
+
+## Usage
+
+### Fallback Search
+
+Add the workflow as a Fallback Search once: in Alfred Preferences, go to Features → Default Results → Setup fallback results, click +, and choose Workflow Trigger → Search everywhere with Unindexed. Drag it to the top of the list to make it the default.
+
+![The fallback search in Alfred](images/about/fallback.png)
+
+* &lt;kbd&gt;↩&lt;/kbd&gt; Search files and folders.
+* &lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;↩&lt;/kbd&gt; Search files only.
+* &lt;kbd&gt;⌥&lt;/kbd&gt;&lt;kbd&gt;↩&lt;/kbd&gt; Search folders only.
+
+### Keywords
+
+Search every file in your home folder, apps and other non-system folders via the `everywhere` keyword. Every word typed must appear somewhere in the path.
+
+* &lt;kbd&gt;↩&lt;/kbd&gt; Open the file or folder.
+
+Search only `~/Library` via the `lib` keyword. Add `-d` to any search to show only folders, or `-f` to show only files.
+
+![Searching ~/Library for folders](images/about/library.png)
+
+Search only dot-prefixed files and folders in your home folder via the `dot` keyword, which reads the disk on every search and so always shows current files.
+
+![Searching dotfiles](images/about/dotfiles.png)
+
+Results are sorted by shortest path and limited to 40, so add words to narrow a broad search.
+
+### The file list
+
+The Fallback Search, `everywhere` and `lib` search a saved list of file paths. By default it covers `~`, `/Applications`, `/Library`, `/opt`, `/usr/local`, `/private/etc` and `/Users/Shared`; change the folders in the Workflow’s Configuration.
+
+The list is built on first use, which can take ten seconds or more. It is reused for 60 minutes, or the time set in the Workflow’s Configuration, and then rebuilt in the background. A file created since the last rebuild is not found until the next one.
+
+Rebuild the list right away via the `everywhere-refresh` keyword. Reveal it in Finder via the `everywhere-list` keyword; it is kept in Alfred's cache folder for this workflow, under `~/Library/Caches/com.runningwithcrayons.Alfred/Workflow Data`.
+
+## Setup
+
+Install the tools this workflow runs with Homebrew: `brew install fd jq ripgrep`.
+
+Give Alfred Full Disk Access in System Settings → Privacy &amp; Security to include protected folders such as Mail, Messages and Safari. Without it those folders are left out.</string>
+	<key>uidata</key>
+	<dict>
+		<key>161B1DA5-28E9-41A4-A1A6-7AD78D30E89B</key>
+		<dict>
+			<key>xpos</key>
+			<integer>440</integer>
+			<key>ypos</key>
+			<integer>60</integer>
+		</dict>
+		<key>3526CF66-6420-4FFD-ACCB-B5EF24FF6097</key>
+		<dict>
+			<key>xpos</key>
+			<integer>300</integer>
+			<key>ypos</key>
+			<integer>60</integer>
+		</dict>
+		<key>399DBF77-426F-4CF9-93CA-B2BD86B8981C</key>
+		<dict>
+			<key>xpos</key>
+			<integer>60</integer>
+			<key>ypos</key>
+			<integer>190</integer>
+		</dict>
+		<key>98E47A72-8F73-4EFC-AEA2-EDBBD141F871</key>
+		<dict>
+			<key>xpos</key>
+			<integer>300</integer>
+			<key>ypos</key>
+			<integer>610</integer>
+		</dict>
+		<key>9EA02417-174A-4773-AF59-AFF874EBC2EE</key>
+		<dict>
+			<key>xpos</key>
+			<integer>60</integer>
+			<key>ypos</key>
+			<integer>480</integer>
+		</dict>
+		<key>AC2C2456-1A67-4DC3-9083-1EE39538D2BC</key>
+		<dict>
+			<key>xpos</key>
+			<integer>290</integer>
+			<key>ypos</key>
+			<integer>130</integer>
+		</dict>
+		<key>C1F8A3EB-B3E2-401D-9F8F-2DE9EE6846ED</key>
+		<dict>
+			<key>xpos</key>
+			<integer>60</integer>
+			<key>ypos</key>
+			<integer>320</integer>
+		</dict>
+		<key>E0604B2A-6E84-4B47-8B81-98518C625BE4</key>
+		<dict>
+			<key>xpos</key>
+			<integer>60</integer>
+			<key>ypos</key>
+			<integer>610</integer>
+		</dict>
+		<key>E92CABF9-BD93-4800-949E-9E4087846E7D</key>
+		<dict>
+			<key>xpos</key>
+			<integer>60</integer>
+			<key>ypos</key>
+			<integer>60</integer>
+		</dict>
+		<key>FEDA7101-A4A9-44C4-B5CB-2C474335F9C2</key>
+		<dict>
+			<key>xpos</key>
+			<integer>290</integer>
+			<key>ypos</key>
+			<integer>80</integer>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>everywhere</string>
+				<key>placeholder</key>
+				<string>everywhere</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Keyword that searches every file under the folders below. Add -refresh to rebuild the saved file list, or -list to reveal it.</string>
+			<key>label</key>
+			<string>Everywhere Keyword</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>everywhere_keyword</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>dot</string>
+				<key>placeholder</key>
+				<string>dot</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Keyword that starts a dotfiles search.</string>
+			<key>label</key>
+			<string>Dotfiles Keyword</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>dot_keyword</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>lib</string>
+				<key>placeholder</key>
+				<string>lib</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Keyword that searches ~/Library, using the saved file list.</string>
+			<key>label</key>
+			<string>Library Keyword</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>lib_keyword</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>~
+/Applications
+/Library
+/opt
+/usr/local
+/private/etc
+/Users/Shared</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+				<key>verticalsize</key>
+				<integer>7</integer>
+			</dict>
+			<key>description</key>
+			<string>Folders in the saved file list, one per line. The default leaves out macOS system folders. Other disks are left out unless you add their folder here. Keep ~ in the list for the Library Keyword to work.</string>
+			<key>label</key>
+			<string>Everywhere Folders</string>
+			<key>type</key>
+			<string>textarea</string>
+			<key>variable</key>
+			<string>everywhere_roots</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>60</string>
+				<key>placeholder</key>
+				<string>60</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Minutes the saved file list is reused before it is rebuilt in the background. Files newer than the list are not found until then.</string>
+			<key>label</key>
+			<string>Reuse File List (minutes)</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>cache_minutes</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>.git
+node_modules
+.Trash
+.cache
+.npm
+.rustup
+.cargo/registry
+.DS_Store</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+				<key>verticalsize</key>
+				<integer>6</integer>
+			</dict>
+			<key>description</key>
+			<string>Names or globs to skip, one per line. An entry with a slash, such as .cargo/registry, is skipped wherever that path appears. Write entries without ~ or a leading folder.</string>
+			<key>label</key>
+			<string>Skip</string>
+			<key>type</key>
+			<string>textarea</string>
+			<key>variable</key>
+			<string>excludes</string>
+		</dict>
+	</array>
+	<key>variablesdontexport</key>
+	<array/>
+	<key>version</key>
+	<string>1.0</string>
+	<key>webaddress</key>
+	<string>https://github.com/jspiro/alfred-plugins</string>
+</dict>
+</plist>
