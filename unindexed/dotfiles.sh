@@ -3,6 +3,7 @@
 # path, reading the disk on every search.
 # shellcheck source=common.sh
 source "$(dirname "$0")/common.sh"
+browse_when_asked "$1"
 require_tools
 parse_query "$1"
 cd "$HOME" || exit 1

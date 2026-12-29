@@ -427,3 +427,44 @@ list_files() {
   refresh_started=$(($(date +%s) + 3600)) run "$workflow/refresh.sh"
   [ "$(jq -r '.items[0].title' <<<"$output")" = "The file list could not be rebuilt" ]
 }
+
+# --- workflow wiring ---
+
+@test "plist: Command-Return on a result of each search reveals it in Finder" {
+  run jq -r '
+    . as $w
+    | [$w.objects[] | select(.type == "alfred.workflow.action.revealfile").uid] as $reveal
+    | [$w.objects[]
+        | select(.config.scriptfile as $s | ["dotfiles.sh", "library.sh", "everywhere.sh"] | index($s))
+        | select(any($w.connections[.uid][]?; .modifiers == 1048576 and (.destinationuid | IN($reveal[]))))
+        | .config.scriptfile]
+    | sort | join(" ")' <(plutil -convert json -o - "$workflow/info.plist")
+  [ "$output" = "dotfiles.sh everywhere.sh library.sh" ]
+}
+
+# --- browse in Alfred ---
+
+@test "browse: Tab fills the search field with the browse mark and the path" {
+  run "$workflow/dotfiles.sh" "zshrc"
+  [ "$(jq -r '.items[0].autocomplete' <<<"$output")" = "⇥ $HOME/.zshrc" ]
+}
+
+@test "browse: a query with the browse mark opens the path in Alfred instead of searching" {
+  mkdir "$tmp/bin"
+  export browsed="$tmp/browsed"
+  cat >"$tmp/bin/osascript" <<'STUB'
+#!/bin/bash
+printf '%s\n' "${@: -1}" >"$browsed"
+STUB
+  chmod +x "$tmp/bin/osascript"
+  for script in dotfiles.sh library.sh everywhere.sh; do
+    rm -f "$tmp/browsed"
+    PATH="$tmp/bin:$PATH" run "$workflow/$script" "⇥ $HOME/.config/shell/Env File.txt"
+    [ "$(jq '.items | length' <<<"$output")" -eq 0 ]
+    tries=0
+    until [ -s "$tmp/browsed" ] || ((tries++ >= 50)); do sleep 0.1; done
+    [ "$(cat "$tmp/browsed")" = "$HOME/.config/shell/Env File.txt" ]
+  done
+  run list_files
+  [ "$status" -ne 0 ]
+}

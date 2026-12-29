@@ -40,6 +40,27 @@ require_tools() {
   done
 }
 
+# Tab on a result fills Alfred's search field with this mark and the result's
+# path, which runs the script again with that as the query.
+browse_mark='⇥ '
+
+# Returns when the query is an ordinary search. When it is the browse mark and
+# a path, shows that path in Alfred's own file navigation, where Alfred's file
+# shortcuts apply, and ends the calling script with no results. The command is
+# sent after the script has ended, so the empty results cannot replace the
+# navigation.
+browse_when_asked() {
+  [[ $1 == "$browse_mark"* ]] || return 0
+  (
+    sleep 0.1
+    osascript -e 'on run argv' \
+      -e 'tell application id "com.runningwithcrayons.Alfred" to browse (item 1 of argv)' \
+      -e 'end run' "${1#"$browse_mark"}"
+  ) >/dev/null 2>&1 &
+  printf '{"items":[]}\n'
+  exit 0
+}
+
 # Splits the query into query_words and type_filter. The words -d and -f are
 # not searched for: they limit results to folders (d) or files (f).
 parse_query() {
@@ -119,11 +140,12 @@ filter_type() {
 # argument is the folder the paths are relative to, ending with a slash, or
 # empty when they are absolute.
 to_alfred_json() {
-  jq -R -n --arg home "$HOME" --arg base "$1" '
+  jq -R -n --arg home "$HOME" --arg base "$1" --arg mark "$browse_mark" '
     {items: [inputs | rtrimstr("/") | gsub("\u0001"; "\n") | ($base + .) as $abs | {
       title: ($abs | split("/") | last),
       subtitle: (if $abs | startswith($home + "/") then "~" + $abs[($home | length):] else $abs end),
       arg: $abs,
+      autocomplete: ($mark + $abs),
       type: "file:skipcheck",
       icon: {type: "fileicon", path: $abs}
     }]}'

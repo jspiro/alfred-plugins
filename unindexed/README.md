@@ -48,7 +48,8 @@ Type a keyword followed by one or more words. Every word must appear somewhere i
 - Add `-d` to show only folders, or `-f` to show only files: `lib launchagents -d`. Apps count as folders.
 
   ![Searching ~/Library for folders](images/about/library.png)
-- Enter opens the file or folder.
+- Enter opens the file or folder. ⌘ Enter reveals it in Finder.
+- Tab shows the result in Alfred's own file navigation, where all of Alfred's file shortcuts work.
 - Alfred's file actions work on the results.
 
 `dot` does not find hidden files inside visible folders such as `~/Documents`; `everywhere` does.

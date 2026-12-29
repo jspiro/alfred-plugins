@@ -20,6 +20,16 @@
 				<key>vitoclose</key>
 				<false/>
 			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>F6331262-0E97-4C04-ADEB-79F93873BADF</string>
+				<key>modifiers</key>
+				<integer>1048576</integer>
+				<key>modifiersubtext</key>
+				<string>Reveal in Finder.</string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
 		</array>
 		<key>399DBF77-426F-4CF9-93CA-B2BD86B8981C</key>
 		<array>
@@ -30,6 +40,16 @@
 				<integer>0</integer>
 				<key>modifiersubtext</key>
 				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>F6331262-0E97-4C04-ADEB-79F93873BADF</string>
+				<key>modifiers</key>
+				<integer>1048576</integer>
+				<key>modifiersubtext</key>
+				<string>Reveal in Finder.</string>
 				<key>vitoclose</key>
 				<false/>
 			</dict>
@@ -69,6 +89,16 @@
 				<integer>0</integer>
 				<key>modifiersubtext</key>
 				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>F6331262-0E97-4C04-ADEB-79F93873BADF</string>
+				<key>modifiers</key>
+				<integer>1048576</integer>
+				<key>modifiersubtext</key>
+				<string>Reveal in Finder.</string>
 				<key>vitoclose</key>
 				<false/>
 			</dict>
@@ -208,6 +238,19 @@
 			<string>3526CF66-6420-4FFD-ACCB-B5EF24FF6097</string>
 			<key>version</key>
 			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>path</key>
+				<string></string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.revealfile</string>
+			<key>uid</key>
+			<string>F6331262-0E97-4C04-ADEB-79F93873BADF</string>
+			<key>version</key>
+			<integer>1</integer>
 		</dict>
 		<dict>
 			<key>config</key>
@@ -478,6 +521,8 @@ Add the workflow as a Fallback Search once: in Alfred Preferences, go to Feature
 Search every file in your home folder, apps and other non-system folders via the `everywhere` keyword. Every word typed must appear somewhere in the path.
 
 * &lt;kbd&gt;↩&lt;/kbd&gt; Open the file or folder.
+* &lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;↩&lt;/kbd&gt; Reveal it in Finder.
+* &lt;kbd&gt;⇥&lt;/kbd&gt; Show it in Alfred's File Navigation.
 
 Search only `~/Library` via the `lib` keyword. Add `-d` to any search to show only folders, or `-f` to show only files.
 
@@ -504,6 +549,13 @@ Install the tools this workflow runs with Homebrew: `brew install fd jq ripgrep`
 Give Alfred Full Disk Access in System Settings → Privacy &amp; Security to include protected folders such as Mail, Messages and Safari. Without it those folders are left out.</string>
 	<key>uidata</key>
 	<dict>
+		<key>F6331262-0E97-4C04-ADEB-79F93873BADF</key>
+		<dict>
+			<key>xpos</key>
+			<real>620</real>
+			<key>ypos</key>
+			<real>190</real>
+		</dict>
 		<key>161B1DA5-28E9-41A4-A1A6-7AD78D30E89B</key>
 		<dict>
 			<key>xpos</key>
@@ -720,7 +772,7 @@ node_modules
 	<key>variablesdontexport</key>
 	<array/>
 	<key>version</key>
-	<string>1.0</string>
+	<string>1.1</string>
 	<key>webaddress</key>
 	<string>https://github.com/jspiro/alfred-plugins</string>
 </dict>
